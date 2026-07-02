@@ -1,0 +1,163 @@
+/* ページ全体と背景 */
+body {
+  margin: 0;
+  padding: 40px 16px;
+  font-family: "Hiragino Sans", "Meiryo", sans-serif; /* 本文は読みやすいフォント */
+  color: #4a4a4a;
+  /* ミント→ラベンダーの斜めグラデ背景 */
+  background: linear-gradient(135deg, #BCEBCE, #D6C5F2);
+  background-attachment: fixed;
+}
+
+/* 名刺カード（中央に配置）*/
+.card {
+  max-width: 600px;
+  margin: 0 auto;          /* ← 左右autoで真ん中寄せ */
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* ふんわり影 */
+  position: relative;
+  z-index: 1;              /* 飾り(0)より手前に */
+}
+
+/* 名前まわり（名刺の顔）*/
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+header h1 {
+  font-family: "Mochiy Pop One", sans-serif;
+  font-size: 40px;
+  margin: 0;
+  color: #7a5fb0;          /* 濃いめラベンダー */
+}
+.handle {
+  font-family: "Mochiy Pop One", sans-serif;
+  font-size: 15px;
+  color: #9aa0a6;
+  margin: 6px 0 0;
+  letter-spacing: 2px;     /* 文字の間隔を少し空ける */
+}
+
+/* 見出し */
+h2 {
+  font-family: "Mochiy Pop One", sans-serif;
+  text-align: center;
+  color: #5aa87c;          /* 濃いめミント */
+  border-bottom: 2px dashed #BCEBCE;
+  padding-bottom: 8px;
+  margin-top: 36px;
+}
+h3 {
+  font-family: "Mochiy Pop One", sans-serif;
+  color: #7a5fb0;
+  margin-bottom: 4px;
+}
+
+/* 本文 */
+p { line-height: 1.9; }
+.intro, .follow { text-align: center; }
+.follow {
+  color: #d67ba0;
+  font-weight: bold;
+}
+
+/* リンクをボタン風に（縦並び・中央）*/
+.links { text-align: center; }
+.links a {
+  display: block;
+  max-width: 260px;
+  margin: 10px auto;
+  padding: 12px;
+  background: #a98fe0;     /* ボタンの色 */
+  color: #ffffff;
+  text-decoration: none;   /* 下線を消す */
+  border-radius: 999px;    /* まん丸のカプセル型 */
+  font-weight: bold;
+}
+
+/* --- 周りに飾るポテちんたち --- */
+
+/* 3匹共通のルール */
+.deco {
+  position: fixed;     /* 画面に対して位置を固定する */
+  width: 100px;        /* 大きさ */
+  z-index: 0;          /* 重なり順：いちばん後ろ */
+}
+
+/* 1匹ずつの居場所（左上・右まんなか・左下） */
+/* 1匹ずつの居場所 */
+
+/* チーズ帽子の子：カードの左脇・リンクボタンの高さ */
+.deco1 {
+  top: 30%;
+  left: calc(50% - 500px);
+  transform: rotate(-12deg);
+}
+
+/* いやさかーの子：カードの右脇・フォローお願いの高さ */
+.deco2 {
+  top: 50%;
+  right: calc(50% - 500px);
+  transform: rotate(10deg);
+}
+
+/* レモンパイーの子：左下（いままで通り）*/
+.deco3 {
+  bottom: 80px;
+  left: 23%;
+  transform: rotate(6deg);
+}
+/* --- ふわふわ飛ぶ♡とキラキラ --- */
+
+/* 共通ルール */
+.fuwa {
+  position: fixed;
+  z-index: 0;
+  font-size: 28px;
+  color: #d67ba0;                 /* ♡の色（ピンク）*/
+  animation: fuwafuwa 4s ease-in-out infinite;  /* ふわふわの動きを適用 */
+}
+
+/* 「ふわふわ」の動きの中身 */
+@keyframes fuwafuwa {
+  0%   { transform: translateY(0)      rotate(-8deg); }
+  50%  { transform: translateY(-18px)  rotate(8deg); }
+  100% { transform: translateY(0)      rotate(-8deg); }
+}
+
+/* ✨用の「キラキラ点滅」の動きの中身 */
+@keyframes kirakira {
+  0%   { opacity: 0.2; transform: scale(0.8); }
+  50%  { opacity: 1;   transform: scale(1.2); }
+  100% { opacity: 0.2; transform: scale(0.8); }
+}
+
+/* 1個ずつの居場所と個性 */
+/* 1個ずつの居場所と個性（カードの白枠のすぐ外側に配置）*/
+/* calc(50% - 380px) ＝「画面の真ん中から左に380px」＝カードのすぐ左外 */
+/* 1個ずつの居場所と個性（左右とも♡と✨が交互になる並び）*/
+
+/* --- 左側（上から ♡→✨→💜→✨→♡→✨）--- */
+.f1  { top: 10%; left: calc(50% - 400px);  font-size: 32px; }
+.f3  { top: 28%; left: calc(50% - 370px);  animation: kirakira 2.4s ease-in-out infinite; animation-delay: 0.5s; }
+.f5  { top: 45%; left: calc(50% - 390px);  font-size: 30px; animation-delay: 2s; }
+.f7  { top: 60%; left: calc(50% - 365px);  animation: kirakira 2.8s ease-in-out infinite; animation-delay: 1.2s; }
+.f9  { top: 78%; left: calc(50% - 395px);  font-size: 26px; animation-delay: 1s; }
+.f11 { top: 92%; left: calc(50% - 375px);  animation: kirakira 2.2s ease-in-out infinite; animation-delay: 0.3s; }
+
+/* --- 右側（上から ✨→♡→✨→💚→✨→♡）--- */
+.f2  { top: 8%;  right: calc(50% - 400px); animation: kirakira 2s ease-in-out infinite; }
+.f4  { top: 25%; right: calc(50% - 380px); font-size: 28px; animation-delay: 0.8s; }
+.f6  { top: 42%; right: calc(50% - 365px); animation: kirakira 3s ease-in-out infinite; animation-delay: 1.4s; }
+.f8  { top: 63%; right: calc(50% - 395px); font-size: 30px; animation-delay: 1.6s; }
+.f10 { top: 80%; right: calc(50% - 370px); animation: kirakira 2.6s ease-in-out infinite; animation-delay: 0.6s; }
+.f12 { top: 90%; right: calc(50% - 385px); font-size: 26px; animation-delay: 2.2s; }
+/* 画面が狭いとき(スマホ)は飾りを消してカードを見やすく */
+@media (max-width: 900px) {
+  .deco,
+  .fuwa {
+    display: none;
+  }
+}
